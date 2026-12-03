@@ -70,6 +70,54 @@ python -m pytest -v
 
 Current results: 8 documents successfully loaded and 7 unit tests passed.
 
+## Day 02 — Document Chunking
+
+### Implemented Features
+
+- Fixed-size character-based chunking.
+- Configurable chunk size and overlap.
+- Sliding window implementation.
+- Automatic processing of multiple documents.
+- Structured Chunk schema using Pydantic.
+- Unique chunk identifiers and source metadata.
+- Character offsets for document traceability.
+- Input parameter validation.
+- Unit tests for chunking and text preservation.
+
+### Chunking Configuration
+
+| Parameter | Value |
+|---|---:|
+| Chunk size | 200 characters |
+| Overlap | 50 characters |
+| Stride | 150 characters |
+
+### Chunk Metadata
+
+Each chunk contains:
+
+- `chunk_id`
+- `document_id`
+- `source_name`
+- `text`
+- `chunk_index`
+- `start_char`
+- `end_char`
+
+### Results
+
+- 8 source documents.
+- 20 generated chunks.
+- 7 document loading tests passed.
+- 9 chunking tests passed.
+- 16 total tests passed.
+
+### Current Limitations
+
+Fixed-size chunking may split words and sentences. Overlap helps preserve surrounding context but does not guarantee semantic coherence.
+
+The current implementation serves as a baseline for future retrieval evaluation.
+
 ## Development Roadmap
 
 - [x] Day 01 — Document loading and preprocessing
