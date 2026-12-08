@@ -118,6 +118,104 @@ Fixed-size chunking may split words and sentences. Overlap helps preserve surrou
 
 The current implementation serves as a baseline for future retrieval evaluation.
 
+## Day 03 — Embeddings & Weaviate Integration
+
+### Implemented Features
+
+- Local Weaviate deployment using Docker Compose.
+- Python integration through weaviate-client.
+- KnowledgeChunk collection with a self-provided vector configuration.
+- HNSW vector indexing.
+- Cosine distance metric.
+- Local embedding generation using Sentence Transformers.
+- Batch embedding generation.
+- Storage of chunk text, embeddings, and metadata.
+- Deterministic UUID generation.
+- Insert-or-replace logic to prevent duplicate objects.
+- Initial semantic search validation.
+- Automated embedding and vector store tests.
+
+### Embedding Model
+
+| Parameter | Value |
+|---|---|
+| Model | paraphrase-multilingual-MiniLM-L12-v2 |
+| Framework | Sentence Transformers |
+| Embedding dimension | 384 |
+| Execution device | CPU |
+| Normalization | L2 |
+| Execution | Local |
+| API key required | No |
+
+### Vector Database
+
+| Parameter | Value |
+|---|---|
+| Database | Weaviate |
+| Version | 1.41.0 |
+| Deployment | Docker Compose |
+| Collection | KnowledgeChunk |
+| Vector index | HNSW |
+| Distance metric | Cosine |
+| HTTP port | 8080 |
+| gRPC port | 50051 |
+
+### Run the Ingestion Pipeline
+
+Start Weaviate:
+
+```bash
+docker compose up -d
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Generate embeddings and upload chunks:
+
+```bash
+python main.py
+```
+
+Run automated tests:
+
+```bash
+python -m pytest -v
+```
+
+### Results
+
+- 8 source documents.
+- 20 text chunks.
+- 20 embeddings with 384 dimensions.
+- 20 stored Weaviate objects.
+- No duplicate objects after repeated ingestion.
+- 26 automated tests passed.
+
+### Initial Retrieval Validation
+
+Query: "Через сколько дней начислят кешбэк?"
+
+| Rank | Chunk ID | Cosine Distance |
+|---|---|---:|
+| 1 | cashback_rules_001 | 0.2782 |
+| 2 | cashback_rules_002 | 0.4802 |
+| 3 | favorite_categories_001 | 0.4864 |
+
+The first retrieved chunk contains the correct cashback processing period of three calendar days.
+
+### Current Limitations
+
+- Fixed-size chunking may split words and sentences.
+- Retrieval quality has not yet been systematically evaluated.
+- Repeated ingestion updates existing chunks but does not remove obsolete chunks.
+- Embeddings are recalculated during each ingestion run.
+- Weaviate uses anonymous authentication for local educational purposes.
+- LLM-based answer generation has not yet been implemented.
+
 ## Development Roadmap
 
 - [x] Day 01 — Document loading and preprocessing
