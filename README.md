@@ -216,12 +216,96 @@ The first retrieved chunk contains the correct cashback processing period of thr
 - Weaviate uses anonymous authentication for local educational purposes.
 - LLM-based answer generation has not yet been implemented.
 
+## Day 04 — Retrieval with Weaviate
+
+### Implemented Features
+
+- User query processing and validation.
+- Query embedding generation.
+- Semantic vector search using Weaviate.
+- Configurable Top-K retrieval.
+- Structured retrieval results using Pydantic.
+- Cosine similarity and distance calculation.
+- Source and chunk metadata retrieval.
+- Interactive command-line search interface.
+- BM25 lexical retrieval.
+- Hybrid retrieval with configurable alpha.
+- Manual retrieval quality evaluation.
+- Automated retrieval tests.
+
+### Retrieval Methods
+
+| Method | Description |
+|---|---|
+| Dense | Semantic similarity using embeddings |
+| BM25 | Lexical keyword-based retrieval |
+| Hybrid | Combination of dense and lexical retrieval |
+
+### Evaluation Results
+
+The retrieval methods were evaluated on five answerable questions from the knowledge base.
+
+| Metric | Dense | BM25 | Hybrid |
+|---|---:|---:|---:|
+| Hit Rate@1 | 1.00 | 0.80 | 0.80 |
+| Hit Rate@3 | 1.00 | 0.80 | 1.00 |
+| MRR@3 | 1.00 | 0.80 | 0.90 |
+
+Hybrid retrieval was evaluated with alpha = 0.5.
+
+Dense retrieval achieved the best results on the current evaluation dataset and remains the default retrieval method.
+
+### Run Interactive Search
+
+Start Weaviate:
+
+```bash
+docker compose up -d
+```
+
+Run the search interface:
+
+```bash
+python search.py
+```
+
+Enter a question to retrieve the three most relevant chunks.
+
+Each result includes:
+
+- Rank
+- Chunk ID
+- Source name
+- Chunk text
+- Cosine distance
+- Similarity score
+
+Type `exit` to stop the application.
+
+### Testing
+
+```bash
+python -m pytest -v
+```
+
+All 36 automated tests passed.
+
+### Current Limitations
+
+- The evaluation dataset contains only five answerable questions.
+- Dense and hybrid retrieval may return irrelevant chunks for out-of-domain queries.
+- Similarity scores are not calibrated relevance probabilities.
+- Scores from different retrieval methods are not directly comparable.
+- No relevance threshold has been calibrated yet.
+- Russian morphological differences may affect lexical retrieval.
+- LLM-based answer generation has not yet been implemented.
+
 ## Development Roadmap
 
 - [x] Day 01 — Document loading and preprocessing
-- [ ] Day 02 — Document chunking
-- [ ] Embedding generation
-- [ ] Weaviate integration and indexing
+- [x] Day 02 — Document chunking
+- [x] Embedding generation
+- [x] Weaviate integration and indexing
 - [ ] Semantic retrieval
 - [ ] Grounded answer generation
 - [ ] Final integration and evaluation
