@@ -26,3 +26,17 @@ class SearchResult(BaseModel):
     distance: float | None = None
     score: float
     search_type: str = "semantic"
+
+class Source(BaseModel):
+    chunk_id: str
+    document_id: str
+    source_name: str
+    score: float
+
+
+class RAGResponse(BaseModel):
+    query: str
+    answer: str
+    sources: list[Source]
+    retrieved_chunks: list[SearchResult]
+    has_answer: bool

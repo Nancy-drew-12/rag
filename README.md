@@ -300,6 +300,129 @@ All 36 automated tests passed.
 - Russian morphological differences may affect lexical retrieval.
 - LLM-based answer generation has not yet been implemented.
 
+## Day 05 — Grounded Answer Generation
+
+### Implemented Features
+
+- Local LLM integration using Ollama.
+- OpenAI-compatible API integration.
+- Retrieved context construction.
+- Prompt engineering for grounded generation.
+- End-to-end RAG pipeline.
+- Structured responses using Pydantic.
+- Source citation extraction and validation.
+- Support for grouped and duplicate citations.
+- Fallback responses for insufficient context.
+- Interactive RAG command-line interface.
+- Baseline generation without retrieval.
+- Manual generation quality evaluation.
+- Regression testing.
+
+### Language Model
+
+| Parameter | Value |
+|---|---|
+| Model | Qwen 2.5 7B |
+| Parameters | 7.6B |
+| Quantization | Q4_K_M |
+| Runtime | Ollama |
+| API | OpenAI-compatible |
+| Temperature | 0.0 |
+| Maximum output tokens | 512 |
+| Execution | Local |
+| Paid API required | No |
+
+### RAG Pipeline
+
+User Query → Query Embedding → Weaviate Retrieval → Context Builder → Prompt Builder → LLM Generation → Source Validation → RAG Response
+
+### Generation Evaluation
+
+The system was evaluated on 10 questions:
+
+- 7 answerable questions.
+- 3 questions without sufficient information in the knowledge base.
+
+| Metric | Baseline LLM | RAG v1 | RAG v2 |
+|---|---:|---:|---:|
+| Answer Correctness | 14.3% | 85.7% | 100% |
+| Correct Abstention Rate | — | 100% | 100% |
+| False Abstention Rate | — | 14.3% | 0% |
+| Overall Success Rate | — | 90% | 100% |
+| Faithfulness of substantive answers | — | 100% | 100% |
+| Citation ID Validity | — | 100% | 100% |
+| Citation Precision | — | 100% | 87.5% |
+
+Metrics were calculated manually on a small development dataset.
+
+### Error Analysis and Optimization
+
+The initial RAG implementation incorrectly rejected a valid answer because the LLM returned multiple chunk IDs inside a single pair of square brackets.
+
+The citation parser was improved to support:
+
+- Individual citations.
+- Grouped citations.
+- Duplicate citations.
+- Whitespace normalization.
+- Validation against retrieved chunk IDs.
+
+After the fix, the overall success rate increased from 90% to 100% on the same evaluation dataset.
+
+A regression test was added to prevent this issue from recurring.
+
+### Run the RAG Assistant
+
+Start Weaviate:
+
+```bash
+docker compose up -d
+```
+
+Make sure Ollama is running and download the language model if necessary:
+
+```bash
+ollama pull qwen2.5:7b
+```
+
+Index the knowledge base if it has not already been indexed:
+
+```bash
+python main.py
+```
+
+Start the interactive assistant:
+
+```bash
+python chat.py
+```
+
+Compare generation with and without retrieval:
+
+```bash
+python evaluate_generation.py
+```
+
+Run automated tests:
+
+```bash
+python -m pytest -v
+```
+
+All 55 automated tests passed.
+
+### Current Limitations
+
+- The evaluation dataset is small and was used during development.
+- Independent evaluation on unseen questions is required.
+- Citation validation checks chunk IDs but does not guarantee factual support.
+- The model may cite unnecessary retrieved chunks.
+- Prompt instructions cannot completely eliminate hallucinations.
+- Retrieval similarity is not equivalent to answerability.
+- Fixed-size chunking may split words and sentences.
+- No calibrated relevance threshold or reranking is implemented.
+- Local inference performance depends on available hardware.
+
 ## Development Roadmap
 
 - [x] Day 01 — Document loading and preprocessing
