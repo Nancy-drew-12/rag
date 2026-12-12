@@ -1,13 +1,21 @@
 import re
+import logging
 
 from retrieval import semantic_search
+from retrieval_quality import (
+    has_good_context,
+    MIN_RELEVANCE_SCORE
+)
+
 from llm import generate_answer
+
 from prompts import (
     build_prompt,
     RAG_SYSTEM_PROMPT,
     BASELINE_SYSTEM_PROMPT,
     FALLBACK_ANSWER
 )
+
 from schemas import (
     SearchResult,
     Source,
@@ -15,8 +23,10 @@ from schemas import (
 )
 
 
+logger = logging.getLogger(__name__)
+
+
 def extract_cited_ids(answer: str) -> list[str]:
-    """Extract individual chunk IDs from citations."""
 
     citation_groups = re.findall(
         r"\[([^\[\]]+)\]",
@@ -40,7 +50,6 @@ def extract_sources(
     answer: str,
     results: list[SearchResult]
 ) -> list[Source]:
-    """Extract valid cited sources from the answer."""
 
     cited_ids = extract_cited_ids(answer)
 
@@ -72,9 +81,9 @@ def extract_sources(
 
 def answer_with_rag(
     query: str,
-    top_k: int = 3
+    top_k: int = 3,
+    min_score: float = MIN_RELEVANCE_SCORE
 ) -> RAGResponse:
-    """Run the complete RAG pipeline."""
 
     query = query.strip()
 
@@ -86,16 +95,44 @@ def answer_with_rag(
         top_k=top_k
     )
 
-    if not results:
+    top_score = max(
+        (result.score for result in results),
+        default=None
+    )
+
+    # Day 06: Retrieval Quality Gate
+
+    if not has_good_context(
+        results,
+        threshold=min_score
+    ):
+
+        logger.info(
+            "Retrieval rejected: top_score=%s, threshold=%s",
+            top_score,
+            min_score
+        )
+
         return RAGResponse(
             query=query,
             answer=FALLBACK_ANSWER,
             sources=[],
-            retrieved_chunks=[],
+            retrieved_chunks=results,
             has_answer=False
         )
 
-    prompt = build_prompt(query, results)
+    logger.info(
+        "Retrieval accepted: top_score=%s, threshold=%s",
+        top_score,
+        min_score
+    )
+
+    # Day 05: Grounded Generation
+
+    prompt = build_prompt(
+        query,
+        results
+    )
 
     answer = generate_answer(
         system_prompt=RAG_SYSTEM_PROMPT,
@@ -103,9 +140,14 @@ def answer_with_rag(
         temperature=0.0
     )
 
-    sources = extract_sources(answer, results)
+    sources = extract_sources(
+        answer,
+        results
+    )
 
-    cited_ids = set(extract_cited_ids(answer))
+    cited_ids = set(
+        extract_cited_ids(answer)
+    )
 
     valid_ids = {
         result.chunk_id
@@ -119,6 +161,12 @@ def answer_with_rag(
     )
 
     if not has_answer:
+
+        logger.info(
+            "Generation rejected: insufficient context "
+            "or invalid citations"
+        )
+
         answer = FALLBACK_ANSWER
         sources = []
 
@@ -132,7 +180,6 @@ def answer_with_rag(
 
 
 def answer_without_rag(query: str) -> str:
-    """Generate a baseline answer without retrieval."""
 
     query = query.strip()
 

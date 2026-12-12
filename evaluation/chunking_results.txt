@@ -1,0 +1,66 @@
+Documents: 8
+Calibration questions: 20
+
+Evaluating chunk_size=100, overlap=25
+Chunks: 39
+
+Evaluating chunk_size=200, overlap=50
+Chunks: 20
+
+Evaluating chunk_size=300, overlap=75
+Chunks: 15
+
+Evaluating chunk_size=500, overlap=125
+Chunks: 8
+
+Evaluating chunk_size=200, overlap=0
+Chunks: 17
+
+Evaluating chunk_size=200, overlap=100
+Chunks: 24
+
+====================================================================================================
+CHUNKING EVALUATION SUMMARY
+====================================================================================================
+Size    Overlap   Chunks    Hit Rate    MRR       Precision   Recall    Noise     Chars     
+----------------------------------------------------------------------------------------------------
+100     25        39        0.9000      0.9000    0.7500      0.9000    0.2500    192.8     
+200     50        20        1.0000      0.9500    0.8000      1.0000    0.2000    361.9     
+300     75        15        0.9000      0.9000    0.7000      0.9000    0.3000    475.7     
+500     125       8         0.9000      0.8500    0.4500      0.9000    0.5500    684.7     
+200     0         17        0.9000      0.8500    0.6000      0.9000    0.4000    351.8     
+200     100       24        0.9000      0.9000    0.8000      0.9000    0.2000    380.7     
+
+SCORE RANGES BY CONFIGURATION:
+
+Size=100, Overlap=25
+answerable: min=0.5864, max=0.8680, mean=0.7365
+in_domain_unanswerable: min=0.6625, max=0.8477, mean=0.7416
+out_of_domain: min=0.1262, max=0.3214, mean=0.2345
+
+Size=200, Overlap=50
+answerable: min=0.4738, max=0.7608, mean=0.6824
+in_domain_unanswerable: min=0.5570, max=0.6847, mean=0.6297
+out_of_domain: min=0.0143, max=0.2645, mean=0.1324
+
+Size=300, Overlap=75
+answerable: min=0.4800, max=0.7980, mean=0.6572
+in_domain_unanswerable: min=0.5465, max=0.6654, mean=0.6110
+out_of_domain: min=-0.0108, max=0.1814, mean=0.1107
+
+Size=500, Overlap=125
+answerable: min=0.4800, max=0.7663, mean=0.6122
+in_domain_unanswerable: min=0.5465, max=0.6501, mean=0.6021
+out_of_domain: min=-0.0490, max=0.1669, mean=0.0836
+
+Size=200, Overlap=0
+answerable: min=0.4707, max=0.7753, mean=0.6714
+in_domain_unanswerable: min=0.6042, max=0.6847, mean=0.6362
+out_of_domain: min=0.1223, max=0.2645, mean=0.2000
+
+Size=200, Overlap=100
+answerable: min=0.6020, max=0.7753, mean=0.6902
+in_domain_unanswerable: min=0.5781, max=0.6847, mean=0.6354
+out_of_domain: min=0.0038, max=0.2645, mean=0.1341
+
+Results saved to: evaluation/chunking_results.json

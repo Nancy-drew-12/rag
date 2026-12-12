@@ -1,0 +1,2966 @@
+[
+  {
+    "chunk_size": 100,
+    "overlap": 25,
+    "chunk_count": 39,
+    "top_k": 2,
+    "hit_rate": 0.9,
+    "mrr": 0.9,
+    "precision": 0.75,
+    "source_recall": 0.9,
+    "noise_rate": 0.25,
+    "avg_context_chars": 192.8,
+    "questions": [
+      {
+        "id": "C01",
+        "query": "Через сколько дней начислят кешбэк?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6883211627852868,
+        "expected_answer": "3 календарных дня",
+        "expected_sources": [
+          "cashback_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_002",
+            "source_name": "cashback_rules.txt",
+            "text": "арту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри воз",
+            "score": 0.6883211627852868
+          },
+          {
+            "chunk_id": "cashback_rules_003",
+            "source_name": "cashback_rules.txt",
+            "text": " календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступ",
+            "score": 0.624873142830574
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "query": "Сколько любимых категорий можно выбрать?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6586990113479965,
+        "expected_answer": "3 категории",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nК",
+            "score": 0.6586990113479965
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "ьных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки ",
+            "score": 0.6443976326100607
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "query": "Когда сгорают стандартные бонусы?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.8389766389932705,
+        "expected_answer": "Через 180 календарных дней с момента начисления",
+        "expected_sources": [
+          "bonus_expiration.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "омента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгора",
+            "score": 0.8389766389932705
+          },
+          {
+            "chunk_id": "bonus_expiration_003",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автомат",
+            "score": 0.8251035409009431
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "query": "От какой суммы доставка бесплатная?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6758967539195936,
+        "expected_answer": "От 2000 рублей",
+        "expected_sources": [
+          "delivery_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_001",
+            "source_name": "delivery_rules.txt",
+            "text": "льная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатн",
+            "score": 0.6758967539195936
+          },
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа состав",
+            "score": 0.4428215552071295
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "query": "Что делать, если потерял карту лояльности?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.867951625053683,
+        "expected_answer": "Обратиться в службу поддержки для восстановления доступа",
+        "expected_sources": [
+          "faq.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_000",
+            "source_name": "faq.txt",
+            "text": "Часто задаваемые вопросы\nЧто делать, если потеряна карта лояльности?\nНеобходимо обратиться в службу ",
+            "score": 0.867951625053683
+          },
+          {
+            "chunk_id": "loyalty_program_003",
+            "source_name": "loyalty_program.txt",
+            "text": "зования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5328218932192827
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "query": "Какую часть покупки можно оплатить бонусами?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7203083761604687,
+        "expected_answer": "До 50% стоимости покупки",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_003",
+            "source_name": "returns_policy.txt",
+            "text": "м приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные услови",
+            "score": 0.7203083761604687
+          },
+          {
+            "chunk_id": "bonus_expiration_003",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автомат",
+            "score": 0.6919618384535172
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "query": "Можно ли изменить любимые категории до конца месяца?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7413214528917705,
+        "expected_answer": "Нет",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_004",
+            "source_name": "favorite_categories.txt",
+            "text": "а.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.7413214528917705
+          },
+          {
+            "chunk_id": "favorite_categories_003",
+            "source_name": "favorite_categories.txt",
+            "text": "эк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённы",
+            "score": 0.6772277213054101
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "query": "Сколько рублей составляет один бонус?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.5864260815701448,
+        "expected_answer": "1 рубль",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "регистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами м",
+            "score": 0.5864260815701448
+          },
+          {
+            "chunk_id": "delivery_rules_001",
+            "source_name": "delivery_rules.txt",
+            "text": "льная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатн",
+            "score": 0.5810244489594034
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "query": "Можно ли суммировать несколько скидок на один товар?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7732548148483761,
+        "expected_answer": "Нет, если условия акции не предусматривают иное",
+        "expected_sources": [
+          "promotions.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "promotions_003",
+            "source_name": "promotions.txt",
+            "text": "атривают иное, несколько скидок на один товар не суммируются.\nПодробные условия отображаются в карто",
+            "score": 0.7732548148483761
+          },
+          {
+            "chunk_id": "returns_policy_003",
+            "source_name": "returns_policy.txt",
+            "text": "м приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные услови",
+            "score": 0.6452047982476372
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "query": "В какой магазин нужно обратиться для возврата товара?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.8140856706470325,
+        "expected_answer": "В магазин, в котором была совершена покупка",
+        "expected_sources": [
+          "returns_policy.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была сов",
+            "score": 0.8140856706470325
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "газин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет",
+            "score": 0.6043647709431748
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "query": "Можно ли перевести бонусы на банковскую карту?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6715238161095417,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "омента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгора",
+            "score": 0.6715238161095417
+          },
+          {
+            "chunk_id": "returns_policy_003",
+            "source_name": "returns_policy.txt",
+            "text": "м приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные услови",
+            "score": 0.6410544716960267
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "query": "Какой стандартный процент кешбэка вне любимых категорий?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.7630380458208796,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_002",
+            "source_name": "favorite_categories.txt",
+            "text": "м приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранн",
+            "score": 0.7630380458208796
+          },
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покуп",
+            "score": 0.5818432726303634
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "query": "Можно ли подарить бонусы другому участнику программы?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6625091504670839,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_003",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автомат",
+            "score": 0.6625091504670839
+          },
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "омента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгора",
+            "score": 0.6591162772481323
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "query": "Сколько стоит доставка заказа на 1000 рублей?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.8476701807854856,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_001",
+            "source_name": "delivery_rules.txt",
+            "text": "льная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатн",
+            "score": 0.8476701807854856
+          },
+          {
+            "chunk_id": "loyalty_program_002",
+            "source_name": "loyalty_program.txt",
+            "text": " одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходим",
+            "score": 0.42938242973669216
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "query": "Какой максимальный баланс бонусов разрешён?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.7632343262654957,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "омента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгора",
+            "score": 0.7632343262654957
+          },
+          {
+            "chunk_id": "bonus_expiration_003",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автомат",
+            "score": 0.7362489139906052
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "query": "Какая завтра будет погода?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.259179918316355,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_003",
+            "source_name": "favorite_categories.txt",
+            "text": "эк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённы",
+            "score": 0.259179918316355
+          },
+          {
+            "chunk_id": "cashback_rules_002",
+            "source_name": "cashback_rules.txt",
+            "text": "арту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри воз",
+            "score": 0.18825781280540319
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "query": "Какой мой любимый цвет?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.3213971062506919,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "ьных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки ",
+            "score": 0.3213971062506919
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно че",
+            "score": 0.2333415657990985
+          }
+        ]
+      },
+      {
+        "id": "C18",
+        "query": "Как приготовить пасту карбонара?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.24348149465247362,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "газин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет",
+            "score": 0.24348149465247362
+          },
+          {
+            "chunk_id": "promotions_004",
+            "source_name": "promotions.txt",
+            "text": "овия отображаются в карточке предложения.",
+            "score": 0.16946437542549622
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "query": "Кто написал роман Война и мир?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.12618800432235153,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "promotions_004",
+            "source_name": "promotions.txt",
+            "text": "овия отображаются в карточке предложения.",
+            "score": 0.12618800432235153
+          },
+          {
+            "chunk_id": "delivery_rules_002",
+            "source_name": "delivery_rules.txt",
+            "text": "а осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении пробл",
+            "score": 0.03420741859725945
+          }
+        ]
+      },
+      {
+        "id": "C20",
+        "query": "Как работает архитектура Transformer?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.22220330718035314,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "promotions_001",
+            "source_name": "promotions.txt",
+            "text": "ном приложении.\nНекоторые предложения требуют предварительной активации.\nУ каждой акции есть огранич",
+            "score": 0.22220330718035314
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "газин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет",
+            "score": 0.20673359724244245
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chunk_size": 200,
+    "overlap": 50,
+    "chunk_count": 20,
+    "top_k": 2,
+    "hit_rate": 1,
+    "mrr": 0.95,
+    "precision": 0.8,
+    "source_recall": 1.0,
+    "noise_rate": 0.2,
+    "avg_context_chars": 361.9,
+    "questions": [
+      {
+        "id": "C01",
+        "query": "Через сколько дней начислят кешбэк?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7217764464685279,
+        "expected_answer": "3 календарных дня",
+        "expected_sources": [
+          "cashback_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "арту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, ",
+            "score": 0.7217764464685279
+          },
+          {
+            "chunk_id": "cashback_rules_002",
+            "source_name": "cashback_rules.txt",
+            "text": "ся.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.5197644603842292
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "query": "Сколько любимых категорий можно выбрать?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7111398201366259,
+        "expected_answer": "3 категории",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.7111398201366259
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "м приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания ",
+            "score": 0.4346012198659667
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "query": "Когда сгорают стандартные бонусы?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7607964880142355,
+        "expected_answer": "Через 180 календарных дней с момента начисления",
+        "expected_sources": [
+          "bonus_expiration.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.7607964880142355
+          },
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "Информация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.6077924815944762
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "query": "От какой суммы доставка бесплатная?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6311069237033677,
+        "expected_answer": "От 2000 рублей",
+        "expected_sources": [
+          "delivery_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отобража",
+            "score": 0.6311069237033677
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.41826371227590975
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "query": "Что делать, если потерял карту лояльности?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7600892607672971,
+        "expected_answer": "Обратиться в службу поддержки для восстановления доступа",
+        "expected_sources": [
+          "faq.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_000",
+            "source_name": "faq.txt",
+            "text": "Часто задаваемые вопросы\nЧто делать, если потеряна карта лояльности?\nНеобходимо обратиться в службу поддержки для восстановления доступа.\nКак проверить баланс бонусов?\nБаланс отображается на главном э",
+            "score": 0.7600892607672971
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.4718687064609169
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "query": "Какую часть покупки можно оплатить бонусами?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7201154083485448,
+        "expected_answer": "До 50% стоимости покупки",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": " одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.7201154083485448
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.5985989569909462
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "query": "Можно ли изменить любимые категории до конца месяца?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7413214528917706,
+        "expected_answer": "Нет",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_002",
+            "source_name": "favorite_categories.txt",
+            "text": "а.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.7413214528917706
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "м приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания ",
+            "score": 0.5696580649249393
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "query": "Сколько рублей составляет один бонус?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.4738294999770499,
+        "expected_answer": "1 рубль",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": " одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.4738294999770499
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.4706526906272582
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "query": "Можно ли суммировать несколько скидок на один товар?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.5610790712739144,
+        "expected_answer": "Нет, если условия акции не предусматривают иное",
+        "expected_sources": [
+          "promotions.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "рудник магазина оформляет обращение.\nЭлектронный чек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от кат",
+            "score": 0.5610790712739144
+          },
+          {
+            "chunk_id": "promotions_001",
+            "source_name": "promotions.txt",
+            "text": "каждой акции есть ограниченный срок действия.\nЕсли условия акции не предусматривают иное, несколько скидок на один товар не суммируются.\nПодробные условия отображаются в карточке предложения.",
+            "score": 0.5286109741189154
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "query": "В какой магазин нужно обратиться для возврата товара?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7432443082337312,
+        "expected_answer": "В магазин, в котором была совершена покупка",
+        "expected_sources": [
+          "returns_policy.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный ч",
+            "score": 0.7432443082337312
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "рудник магазина оформляет обращение.\nЭлектронный чек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от кат",
+            "score": 0.5448172721804416
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "query": "Можно ли перевести бонусы на банковскую карту?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.586166573003682,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": " одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.586166573003682
+          },
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисл",
+            "score": 0.5220656569284188
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "query": "Какой стандартный процент кешбэка вне любимых категорий?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.650361716925824,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "м приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания ",
+            "score": 0.650361716925824
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "арту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, ",
+            "score": 0.6390715016829618
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "query": "Можно ли подарить бонусы другому участнику программы?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.5570301367474871,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.5570301367474871
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": " одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5272744209741481
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "query": "Сколько стоит доставка заказа на 1000 рублей?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6700676635558425,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отобража",
+            "score": 0.6700676635558425
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": " одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.3609883462498667
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "query": "Какой максимальный баланс бонусов разрешён?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6846796058603254,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.6846796058603254
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": " одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.6064741890037812
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "query": "Какая завтра будет погода?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.16253187042809675,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.16253187042809675
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "арту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, ",
+            "score": 0.12660894628448938
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "query": "Какой мой любимый цвет?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.2644816711387046,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.2644816711387046
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.16153596136937254
+          }
+        ]
+      },
+      {
+        "id": "C18",
+        "query": "Как приготовить пасту карбонара?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.098200831379909,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "арту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, ",
+            "score": 0.098200831379909
+          },
+          {
+            "chunk_id": "cashback_rules_002",
+            "source_name": "cashback_rules.txt",
+            "text": "ся.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.0781819647240625
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "query": "Кто написал роман Война и мир?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.014289492053103245,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_002",
+            "source_name": "favorite_categories.txt",
+            "text": "а.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.014289492053103245
+          },
+          {
+            "chunk_id": "faq_002",
+            "source_name": "faq.txt",
+            "text": "ые чеки.\nКак связаться со службой поддержки?\nНеобходимо открыть раздел Помощь в мобильном приложении.",
+            "score": 0.0037692957183206796
+          }
+        ]
+      },
+      {
+        "id": "C20",
+        "query": "Как работает архитектура Transformer?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.1222957768982621,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный ч",
+            "score": 0.1222957768982621
+          },
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "Информация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.10553215513103964
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chunk_size": 300,
+    "overlap": 75,
+    "chunk_count": 15,
+    "top_k": 2,
+    "hit_rate": 0.9,
+    "mrr": 0.9,
+    "precision": 0.7,
+    "source_recall": 0.9,
+    "noise_rate": 0.3,
+    "avg_context_chars": 475.7,
+    "questions": [
+      {
+        "id": "C01",
+        "query": "Через сколько дней начислят кешбэк?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6288127696634824,
+        "expected_answer": "3 календарных дня",
+        "expected_sources": [
+          "cashback_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулирует",
+            "score": 0.6288127696634824
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": " календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.6050027875887206
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "query": "Сколько любимых категорий можно выбрать?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6485923176677315,
+        "expected_answer": "3 категории",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяц",
+            "score": 0.6485923176677315
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "эк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.38665286108479446
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "query": "Когда сгорают стандартные бонусы?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7980030829559732,
+        "expected_answer": "Через 180 календарных дней с момента начисления",
+        "expected_sources": [
+          "bonus_expiration.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.7980030829559732
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия",
+            "score": 0.7539491922658887
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "query": "От какой суммы доставка бесплатная?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6165058062604895,
+        "expected_answer": "От 2000 рублей",
+        "expected_sources": [
+          "delivery_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу подд",
+            "score": 0.6165058062604895
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.3801901446755344
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "query": "Что делать, если потерял карту лояльности?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6565270890380099,
+        "expected_answer": "Обратиться в службу поддержки для восстановления доступа",
+        "expected_sources": [
+          "faq.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_000",
+            "source_name": "faq.txt",
+            "text": "Часто задаваемые вопросы\nЧто делать, если потеряна карта лояльности?\nНеобходимо обратиться в службу поддержки для восстановления доступа.\nКак проверить баланс бонусов?\nБаланс отображается на главном экране мобильного приложения.\nГде найти историю покупок?\nИстория покупок доступна в разделе Электронн",
+            "score": 0.6565270890380099
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5211631731991646
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "query": "Какую часть покупки можно оплатить бонусами?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6353876768035613,
+        "expected_answer": "До 50% стоимости покупки",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия",
+            "score": 0.6353876768035613
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "м приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.6346258219881794
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "query": "Можно ли изменить любимые категории до конца месяца?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7085446171559364,
+        "expected_answer": "Нет",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "эк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.7085446171559364
+          },
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяц",
+            "score": 0.570289665390409
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "query": "Сколько рублей составляет один бонус?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.4800317541028843,
+        "expected_answer": "1 рубль",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.4800317541028843
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия",
+            "score": 0.4293332783334255
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "query": "Можно ли суммировать несколько скидок на один товар?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7247308762311602,
+        "expected_answer": "Нет, если условия акции не предусматривают иное",
+        "expected_sources": [
+          "promotions.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "promotions_001",
+            "source_name": "promotions.txt",
+            "text": "атривают иное, несколько скидок на один товар не суммируются.\nПодробные условия отображаются в карточке предложения.",
+            "score": 0.7247308762311602
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "м приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.6111215698020463
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "query": "В какой магазин нужно обратиться для возврата товара?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6745074503784865,
+        "expected_answer": "В магазин, в котором была совершена покупка",
+        "expected_sources": [
+          "returns_policy.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный чек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списы",
+            "score": 0.6745074503784865
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "м приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.47789235675683955
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "query": "Можно ли перевести бонусы на банковскую карту?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.5464975502084078,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5464975502084078
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "м приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.5349440188709502
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "query": "Какой стандартный процент кешбэка вне любимых категорий?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6318476918492143,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулирует",
+            "score": 0.6318476918492143
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": " календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.545350348621926
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "query": "Можно ли подарить бонусы другому участнику программы?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.5661931148931278,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5661931148931278
+          },
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.5572675331531594
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "query": "Сколько стоит доставка заказа на 1000 рублей?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.645173984827687,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу подд",
+            "score": 0.645173984827687
+          },
+          {
+            "chunk_id": "promotions_001",
+            "source_name": "promotions.txt",
+            "text": "атривают иное, несколько скидок на один товар не суммируются.\nПодробные условия отображаются в карточке предложения.",
+            "score": 0.298257130634733
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "query": "Какой максимальный баланс бонусов разрешён?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6653645104968644,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия",
+            "score": 0.6653645104968644
+          },
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.6089808696871648
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "query": "Какая завтра будет погода?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.17653847227598568,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "эк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.17653847227598568
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия",
+            "score": 0.13375855703182996
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "query": "Какой мой любимый цвет?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.18139347287183397,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяц",
+            "score": 0.18139347287183397
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.16693960609682731
+          }
+        ]
+      },
+      {
+        "id": "C18",
+        "query": "Как приготовить пасту карбонара?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.08581030501622873,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": " календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.08581030501622873
+          },
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулирует",
+            "score": 0.08568272076030527
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "query": "Кто написал роман Война и мир?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": -0.01080702539238241,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_001",
+            "source_name": "faq.txt",
+            "text": "ия.\nГде найти историю покупок?\nИстория покупок доступна в разделе Электронные чеки.\nКак связаться со службой поддержки?\nНеобходимо открыть раздел Помощь в мобильном приложении.",
+            "score": -0.01080702539238241
+          },
+          {
+            "chunk_id": "delivery_rules_001",
+            "source_name": "delivery_rules.txt",
+            "text": ".\nПри возникновении проблем с доставкой необходимо обратиться в службу поддержки.",
+            "score": -0.044601205950701675
+          }
+        ]
+      },
+      {
+        "id": "C20",
+        "query": "Как работает архитектура Transformer?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.12057434276873769,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "promotions_001",
+            "source_name": "promotions.txt",
+            "text": "атривают иное, несколько скидок на один товар не суммируются.\nПодробные условия отображаются в карточке предложения.",
+            "score": 0.12057434276873769
+          },
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "купки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.09794070354420902
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chunk_size": 500,
+    "overlap": 125,
+    "chunk_count": 8,
+    "top_k": 2,
+    "hit_rate": 0.9,
+    "mrr": 0.85,
+    "precision": 0.45,
+    "source_recall": 0.9,
+    "noise_rate": 0.55,
+    "avg_context_chars": 684.7,
+    "questions": [
+      {
+        "id": "C01",
+        "query": "Через сколько дней начислят кешбэк?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6332051889658686,
+        "expected_answer": "3 календарных дня",
+        "expected_sources": [
+          "cashback_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.6332051889658686
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.4660457895117929
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "query": "Сколько любимых категорий можно выбрать?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6242965737947151,
+        "expected_answer": "3 категории",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.6242965737947151
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.22424757856333247
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "query": "Когда сгорают стандартные бонусы?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.766261455553013,
+        "expected_answer": "Через 180 календарных дней с момента начисления",
+        "expected_sources": [
+          "bonus_expiration.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.766261455553013
+          },
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.4323989804332603
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "query": "От какой суммы доставка бесплатная?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6005290233074905,
+        "expected_answer": "От 2000 рублей",
+        "expected_sources": [
+          "delivery_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу поддержки.",
+            "score": 0.6005290233074905
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.3801901446755344
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "query": "Что делать, если потерял карту лояльности?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.5896436826444245,
+        "expected_answer": "Обратиться в службу поддержки для восстановления доступа",
+        "expected_sources": [
+          "faq.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_000",
+            "source_name": "faq.txt",
+            "text": "Часто задаваемые вопросы\nЧто делать, если потеряна карта лояльности?\nНеобходимо обратиться в службу поддержки для восстановления доступа.\nКак проверить баланс бонусов?\nБаланс отображается на главном экране мобильного приложения.\nГде найти историю покупок?\nИстория покупок доступна в разделе Электронные чеки.\nКак связаться со службой поддержки?\nНеобходимо открыть раздел Помощь в мобильном приложении.",
+            "score": 0.5896436826444245
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5211631731991646
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "query": "Какую часть покупки можно оплатить бонусами?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6142242968927225,
+        "expected_answer": "До 50% стоимости покупки",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.6142242968927225
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5354504585711767
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "query": "Можно ли изменить любимые категории до конца месяца?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6319782434617764,
+        "expected_answer": "Нет",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.6319782434617764
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.27963455728069697
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "query": "Сколько рублей составляет один бонус?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.4800317541028843,
+        "expected_answer": "1 рубль",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.4800317541028843
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.41101540415437054
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "query": "Можно ли суммировать несколько скидок на один товар?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.5215012402032044,
+        "expected_answer": "Нет, если условия акции не предусматривают иное",
+        "expected_sources": [
+          "promotions.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный чек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.5215012402032044
+          },
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.42511861203064155
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "query": "В какой магазин нужно обратиться для возврата товара?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6603456532864727,
+        "expected_answer": "В магазин, в котором была совершена покупка",
+        "expected_sources": [
+          "returns_policy.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный чек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.6603456532864727
+          },
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу поддержки.",
+            "score": 0.35734298076717297
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "query": "Можно ли перевести бонусы на банковскую карту?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.5464975502084078,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5464975502084078
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.5076127983947382
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "query": "Какой стандартный процент кешбэка вне любимых категорий?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6224201276332872,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.6224201276332872
+          },
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.5233264117906583
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "query": "Можно ли подарить бонусы другому участнику программы?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.5661931148931278,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5661931148931278
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.4977147013159711
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "query": "Сколько стоит доставка заказа на 1000 рублей?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6253413202243319,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу поддержки.",
+            "score": 0.6253413202243319
+          },
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.27751370989066393
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "query": "Какой максимальный баланс бонусов разрешён?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.65012550723614,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.65012550723614
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5207061496585798
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "query": "Какая завтра будет погода?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.12672205693752112,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.12672205693752112
+          },
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.11585972110209208
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "query": "Какой мой любимый цвет?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.16693960609682731,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.16693960609682731
+          },
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.16034864800622514
+          }
+        ]
+      },
+      {
+        "id": "C18",
+        "query": "Как приготовить пасту карбонара?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.08410699475766809,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.08410699475766809
+          },
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу поддержки.",
+            "score": -0.0011353764739611208
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "query": "Кто написал роман Война и мир?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": -0.04898322083904502,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": -0.04898322083904502
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": -0.08774842627844646
+          }
+        ]
+      },
+      {
+        "id": "C20",
+        "query": "Как работает архитектура Transformer?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.08907073555825115,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "promotions_000",
+            "source_name": "promotions.txt",
+            "text": "Акции и персональные предложения\nПерсональные предложения доступны в мобильном приложении.\nНекоторые предложения требуют предварительной активации.\nУ каждой акции есть ограниченный срок действия.\nЕсли условия акции не предусматривают иное, несколько скидок на один товар не суммируются.\nПодробные условия отображаются в карточке предложения.",
+            "score": 0.08907073555825115
+          },
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный чек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.08732128181740528
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chunk_size": 200,
+    "overlap": 0,
+    "chunk_count": 17,
+    "top_k": 2,
+    "hit_rate": 0.9,
+    "mrr": 0.85,
+    "precision": 0.6,
+    "source_recall": 0.9,
+    "noise_rate": 0.4,
+    "avg_context_chars": 351.8,
+    "questions": [
+      {
+        "id": "C01",
+        "query": "Через сколько дней начислят кешбэк?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7081765787384353,
+        "expected_answer": "3 календарных дня",
+        "expected_sources": [
+          "cashback_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "ения кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.7081765787384353
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "числяется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.5009434715255949
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "query": "Сколько любимых категорий можно выбрать?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7111398201366259,
+        "expected_answer": "3 категории",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.7111398201366259
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "мости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.37109931751647157
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "query": "Когда сгорают стандартные бонусы?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7753449190634316,
+        "expected_answer": "Через 180 календарных дней с момента начисления",
+        "expected_sources": [
+          "bonus_expiration.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.7753449190634316
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.7607964880142355
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "query": "От какой суммы доставка бесплатная?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6311069237033677,
+        "expected_answer": "От 2000 рублей",
+        "expected_sources": [
+          "delivery_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отобража",
+            "score": 0.6311069237033677
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.41826371227590975
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "query": "Что делать, если потерял карту лояльности?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7600892607672971,
+        "expected_answer": "Обратиться в службу поддержки для восстановления доступа",
+        "expected_sources": [
+          "faq.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_000",
+            "source_name": "faq.txt",
+            "text": "Часто задаваемые вопросы\nЧто делать, если потеряна карта лояльности?\nНеобходимо обратиться в службу поддержки для восстановления доступа.\nКак проверить баланс бонусов?\nБаланс отображается на главном э",
+            "score": 0.7600892607672971
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "мости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5504810594970757
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "query": "Какую часть покупки можно оплатить бонусами?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6863006346220205,
+        "expected_answer": "До 50% стоимости покупки",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.6863006346220205
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.5985989569909462
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "query": "Можно ли изменить любимые категории до конца месяца?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6263568607328354,
+        "expected_answer": "Нет",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "числяется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.6263568607328354
+          },
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.5313199664478764
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "query": "Сколько рублей составляет один бонус?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.4706526906272582,
+        "expected_answer": "1 рубль",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.4706526906272582
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.45006539613102725
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "query": "Можно ли суммировать несколько скидок на один товар?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6019838504095074,
+        "expected_answer": "Нет, если условия акции не предусматривают иное",
+        "expected_sources": [
+          "promotions.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "ек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.6019838504095074
+          },
+          {
+            "chunk_id": "promotions_001",
+            "source_name": "promotions.txt",
+            "text": " условия акции не предусматривают иное, несколько скидок на один товар не суммируются.\nПодробные условия отображаются в карточке предложения.",
+            "score": 0.5465942403072913
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "query": "В какой магазин нужно обратиться для возврата товара?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7432443082337312,
+        "expected_answer": "В магазин, в котором была совершена покупка",
+        "expected_sources": [
+          "returns_policy.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный ч",
+            "score": 0.7432443082337312
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "ек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.4783373712155049
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "query": "Можно ли перевести бонусы на банковскую карту?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6171076082234417,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "мости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.6171076082234417
+          },
+          {
+            "chunk_id": "bonus_expiration_001",
+            "source_name": "bonus_expiration.txt",
+            "text": "приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.5587764597547233
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "query": "Какой стандартный процент кешбэка вне любимых категорий?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6041748396098046,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_000",
+            "source_name": "cashback_rules.txt",
+            "text": "Правила начисления кешбэка\nКешбэк начисляется участникам программы лояльности после совершения покупки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисл",
+            "score": 0.6041748396098046
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "ения кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.5770708114123704
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "query": "Можно ли подарить бонусы другому участнику программы?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6047499127494089,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "мости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.6047499127494089
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.5570301367474871
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "query": "Сколько стоит доставка заказа на 1000 рублей?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6700676635558425,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отобража",
+            "score": 0.6700676635558425
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.3006687160533835
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "query": "Какой максимальный баланс бонусов разрешён?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6846796058603254,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.6846796058603254
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "мости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.6192850321218379
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "query": "Какая завтра будет погода?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.18154138011177334,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_002",
+            "source_name": "faq.txt",
+            "text": ".",
+            "score": 0.18154138011177334
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.16253187042809675
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "query": "Какой мой любимый цвет?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.2644816711387046,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.2644816711387046
+          },
+          {
+            "chunk_id": "faq_002",
+            "source_name": "faq.txt",
+            "text": ".",
+            "score": 0.22451622885268258
+          }
+        ]
+      },
+      {
+        "id": "C18",
+        "query": "Как приготовить пасту карбонара?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.2191751804097694,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_002",
+            "source_name": "faq.txt",
+            "text": ".",
+            "score": 0.2191751804097694
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "ения кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.11718210201425822
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "query": "Кто написал роман Война и мир?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.21240476484493737,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_002",
+            "source_name": "faq.txt",
+            "text": ".",
+            "score": 0.21240476484493737
+          },
+          {
+            "chunk_id": "faq_001",
+            "source_name": "faq.txt",
+            "text": "кране мобильного приложения.\nГде найти историю покупок?\nИстория покупок доступна в разделе Электронные чеки.\nКак связаться со службой поддержки?\nНеобходимо открыть раздел Помощь в мобильном приложении",
+            "score": -0.0064307422255092395
+          }
+        ]
+      },
+      {
+        "id": "C20",
+        "query": "Как работает архитектура Transformer?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.1222957768982621,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный ч",
+            "score": 0.1222957768982621
+          },
+          {
+            "chunk_id": "faq_002",
+            "source_name": "faq.txt",
+            "text": ".",
+            "score": 0.11839972490438185
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chunk_size": 200,
+    "overlap": 100,
+    "chunk_count": 24,
+    "top_k": 2,
+    "hit_rate": 0.9,
+    "mrr": 0.9,
+    "precision": 0.8,
+    "source_recall": 0.9,
+    "noise_rate": 0.2,
+    "avg_context_chars": 380.7,
+    "questions": [
+      {
+        "id": "C01",
+        "query": "Через сколько дней начислят кешбэк?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7081765787384353,
+        "expected_answer": "3 календарных дня",
+        "expected_sources": [
+          "cashback_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_002",
+            "source_name": "cashback_rules.txt",
+            "text": "ения кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.7081765787384353
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "ки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулирует",
+            "score": 0.6868854050917994
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "query": "Сколько любимых категорий можно выбрать?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7111398201366259,
+        "expected_answer": "3 категории",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.7111398201366259
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "лиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяц",
+            "score": 0.5682589552984567
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "query": "Когда сгорают стандартные бонусы?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7753449190634316,
+        "expected_answer": "Через 180 календарных дней с момента начисления",
+        "expected_sources": [
+          "bonus_expiration.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_002",
+            "source_name": "bonus_expiration.txt",
+            "text": "приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.7753449190634316
+          },
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.7607964880142355
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "query": "От какой суммы доставка бесплатная?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.63624401153203,
+        "expected_answer": "От 2000 рублей",
+        "expected_sources": [
+          "delivery_rules.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_001",
+            "source_name": "delivery_rules.txt",
+            "text": "ляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу подд",
+            "score": 0.63624401153203
+          },
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отобража",
+            "score": 0.6311069237033677
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "query": "Что делать, если потерял карту лояльности?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7600892607672971,
+        "expected_answer": "Обратиться в службу поддержки для восстановления доступа",
+        "expected_sources": [
+          "faq.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_000",
+            "source_name": "faq.txt",
+            "text": "Часто задаваемые вопросы\nЧто делать, если потеряна карта лояльности?\nНеобходимо обратиться в службу поддержки для восстановления доступа.\nКак проверить баланс бонусов?\nБаланс отображается на главном э",
+            "score": 0.7600892607672971
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.4718687064609169
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "query": "Какую часть покупки можно оплатить бонусами?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6950195328013865,
+        "expected_answer": "До 50% стоимости покупки",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "рез мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.6950195328013865
+          },
+          {
+            "chunk_id": "bonus_expiration_002",
+            "source_name": "bonus_expiration.txt",
+            "text": "приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.6863006346220205
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "query": "Можно ли изменить любимые категории до конца месяца?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6263568607328354,
+        "expected_answer": "Нет",
+        "expected_sources": [
+          "favorite_categories.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_002",
+            "source_name": "favorite_categories.txt",
+            "text": "числяется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.6263568607328354
+          },
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.5313199664478764
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "query": "Сколько рублей составляет один бонус?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6442142459300568,
+        "expected_answer": "1 рубль",
+        "expected_sources": [
+          "loyalty_program.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "рез мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.6442142459300568
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.4706526906272582
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "query": "Можно ли суммировать несколько скидок на один товар?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.6019838504095074,
+        "expected_answer": "Нет, если условия акции не предусматривают иное",
+        "expected_sources": [
+          "promotions.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_002",
+            "source_name": "returns_policy.txt",
+            "text": "ек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списываются.\nКонкретные условия возврата зависят от категории товара и применимого законодательства.",
+            "score": 0.6019838504095074
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "рез мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5565272866702012
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "query": "В какой магазин нужно обратиться для возврата товара?",
+        "answerable": true,
+        "category": "answerable",
+        "top_score": 0.7432443082337312,
+        "expected_answer": "В магазин, в котором была совершена покупка",
+        "expected_sources": [
+          "returns_policy.txt"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный ч",
+            "score": 0.7432443082337312
+          },
+          {
+            "chunk_id": "returns_policy_001",
+            "source_name": "returns_policy.txt",
+            "text": "ершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный чек можно найти в мобильном приложении.\nПри возврате товара бонусы, начисленные за его покупку, списы",
+            "score": 0.5370131255747701
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "query": "Можно ли перевести бонусы на банковскую карту?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.603943379661465,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "рез мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.603943379661465
+          },
+          {
+            "chunk_id": "bonus_expiration_002",
+            "source_name": "bonus_expiration.txt",
+            "text": "приложении.\nПри оплате покупки первыми списываются бонусы с ближайшей датой окончания срока действия.\nИстёкшие бонусы автоматически аннулируются.",
+            "score": 0.5587764597547233
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "query": "Какой стандартный процент кешбэка вне любимых категорий?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6343620933557538,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "ки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулирует",
+            "score": 0.6343620933557538
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "лиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяц",
+            "score": 0.6098928436267252
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "query": "Можно ли подарить бонусы другому участнику программы?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.5781117700800636,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "рез мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.5781117700800636
+          },
+          {
+            "chunk_id": "loyalty_program_000",
+            "source_name": "loyalty_program.txt",
+            "text": "Программа лояльности\nУчастие в программе лояльности является бесплатным.\nЗарегистрироваться можно через мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стои",
+            "score": 0.5570301367474871
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "query": "Сколько стоит доставка заказа на 1000 рублей?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6759345516943613,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "delivery_rules_001",
+            "source_name": "delivery_rules.txt",
+            "text": "ляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отображается в разделе Мои заказы.\nПри возникновении проблем с доставкой необходимо обратиться в службу подд",
+            "score": 0.6759345516943613
+          },
+          {
+            "chunk_id": "delivery_rules_000",
+            "source_name": "delivery_rules.txt",
+            "text": "Условия доставки\nЗаказать доставку можно через мобильное приложение.\nМинимальная сумма заказа составляет 500 рублей.\nПри заказе от 2000 рублей доставка осуществляется бесплатно.\nСтатус заказа отобража",
+            "score": 0.6700676635558425
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "query": "Какой максимальный баланс бонусов разрешён?",
+        "answerable": false,
+        "category": "in_domain_unanswerable",
+        "top_score": 0.6846796058603254,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.6846796058603254
+          },
+          {
+            "chunk_id": "loyalty_program_001",
+            "source_name": "loyalty_program.txt",
+            "text": "рез мобильное приложение.\nОдин бонус соответствует одному рублю.\nБонусами можно оплатить до 50% стоимости покупки.\nДля использования бонусов необходимо предъявить активную карту лояльности.",
+            "score": 0.6187525019635715
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "query": "Какая завтра будет погода?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.16253187042809675,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "bonus_expiration_000",
+            "source_name": "bonus_expiration.txt",
+            "text": "Срок действия бонусов\nСтандартные бонусы действуют 180 календарных дней с момента начисления.\nАкционные бонусы могут иметь сокращённый срок действия.\nИнформация о сроках сгорания доступна в мобильном ",
+            "score": 0.16253187042809675
+          },
+          {
+            "chunk_id": "favorite_categories_002",
+            "source_name": "favorite_categories.txt",
+            "text": "числяется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяца.\nИзменить подтверждённые категории до окончания месяца нельзя.",
+            "score": 0.14951109767207726
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "query": "Какой мой любимый цвет?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.2644816711387046,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "favorite_categories_000",
+            "source_name": "favorite_categories.txt",
+            "text": "Любимые категории\nКаждый месяц участнику программы предлагается 10 персональных категорий товаров.\nКлиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях на",
+            "score": 0.2644816711387046
+          },
+          {
+            "chunk_id": "favorite_categories_001",
+            "source_name": "favorite_categories.txt",
+            "text": "лиент может выбрать 3 любимые категории в мобильном приложении.\nНа покупки в выбранных категориях начисляется повышенный кешбэк в размере 10%.\nВыбранные категории действуют до конца календарного месяц",
+            "score": 0.16218260724219033
+          }
+        ]
+      },
+      {
+        "id": "C18",
+        "query": "Как приготовить пасту карбонара?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.11718210201425822,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "cashback_rules_002",
+            "source_name": "cashback_rules.txt",
+            "text": "ения кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулируется.\nЕсли кешбэк не поступил в установленный срок, необходимо обратиться в службу поддержки.",
+            "score": 0.11718210201425822
+          },
+          {
+            "chunk_id": "cashback_rules_001",
+            "source_name": "cashback_rules.txt",
+            "text": "ки.\nДля начисления кешбэка необходимо предъявить карту лояльности до оплаты.\nСтандартный срок начисления кешбэка составляет 3 календарных дня.\nПри возврате товара начисленный за него кешбэк аннулирует",
+            "score": 0.1019268444964252
+          }
+        ]
+      },
+      {
+        "id": "C19",
+        "query": "Кто написал роман Война и мир?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.0037692957183206796,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "faq_003",
+            "source_name": "faq.txt",
+            "text": "ые чеки.\nКак связаться со службой поддержки?\nНеобходимо открыть раздел Помощь в мобильном приложении.",
+            "score": 0.0037692957183206796
+          },
+          {
+            "chunk_id": "faq_002",
+            "source_name": "faq.txt",
+            "text": "кране мобильного приложения.\nГде найти историю покупок?\nИстория покупок доступна в разделе Электронные чеки.\nКак связаться со службой поддержки?\nНеобходимо открыть раздел Помощь в мобильном приложении",
+            "score": -0.0064307422255092395
+          }
+        ]
+      },
+      {
+        "id": "C20",
+        "query": "Как работает архитектура Transformer?",
+        "answerable": false,
+        "category": "out_of_domain",
+        "top_score": 0.1222957768982621,
+        "expected_answer": null,
+        "expected_sources": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "returns_policy_000",
+            "source_name": "returns_policy.txt",
+            "text": "Правила возврата товаров\nДля оформления возврата необходимо обратиться в магазин, в котором была совершена покупка.\nПри наличии недостатков товара сотрудник магазина оформляет обращение.\nЭлектронный ч",
+            "score": 0.1222957768982621
+          },
+          {
+            "chunk_id": "promotions_001",
+            "source_name": "promotions.txt",
+            "text": " предложения требуют предварительной активации.\nУ каждой акции есть ограниченный срок действия.\nЕсли условия акции не предусматривают иное, несколько скидок на один товар не суммируются.\nПодробные усл",
+            "score": 0.1199056385733063
+          }
+        ]
+      }
+    ]
+  }
+]

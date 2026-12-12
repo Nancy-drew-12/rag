@@ -1,0 +1,47 @@
+[
+  {
+    "top_k": 1,
+    "hit_rate": 0.9,
+    "mrr": 0.9,
+    "precision": 0.9,
+    "source_recall": 0.9,
+    "noise_rate": 0.1,
+    "avg_context_chars": 174.2
+  },
+  {
+    "top_k": 2,
+    "hit_rate": 1,
+    "mrr": 0.95,
+    "precision": 0.8,
+    "source_recall": 1.0,
+    "noise_rate": 0.2,
+    "avg_context_chars": 361.9
+  },
+  {
+    "top_k": 3,
+    "hit_rate": 1,
+    "mrr": 0.95,
+    "precision": 0.6333333333333333,
+    "source_recall": 1.0,
+    "noise_rate": 0.36666666666666664,
+    "avg_context_chars": 512.9
+  },
+  {
+    "top_k": 5,
+    "hit_rate": 1,
+    "mrr": 0.95,
+    "precision": 0.44,
+    "source_recall": 1.0,
+    "noise_rate": 0.56,
+    "avg_context_chars": 880.9
+  },
+  {
+    "top_k": 10,
+    "hit_rate": 1,
+    "mrr": 0.95,
+    "precision": 0.22,
+    "source_recall": 1.0,
+    "noise_rate": 0.78,
+    "avg_context_chars": 1797.9
+  }
+]

@@ -1,0 +1,35 @@
+Evaluating method=dense, alpha=None
+Evaluating method=bm25, alpha=0.0
+Evaluating method=hybrid_025, alpha=0.25
+Evaluating method=hybrid_050, alpha=0.5
+Evaluating method=hybrid_075, alpha=0.75
+
+====================================================================================================
+RETRIEVAL METHODS EVALUATION SUMMARY
+====================================================================================================
+Method         Hit Rate    MRR       Precision   Recall    Noise     Chars     Empty   
+----------------------------------------------------------------------------------------------------
+dense          1.0000      0.9500    0.8000      1.0000    0.2000    361.9     0       
+bm25           0.9000      0.8500    0.6500      0.9000    0.3500    357.9     2       
+hybrid_025     1.0000      0.9000    0.7000      1.0000    0.3000    357.9     0       
+hybrid_050     1.0000      0.9000    0.7500      1.0000    0.2500    357.9     0       
+hybrid_075     1.0000      1.0000    0.7500      1.0000    0.2500    372.8     0       
+
+MISSED ANSWERABLE QUESTIONS:
+
+Method: dense
+None
+
+Method: bm25
+C01: Через сколько дней начислят кешбэк?
+
+Method: hybrid_025
+None
+
+Method: hybrid_050
+None
+
+Method: hybrid_075
+None
+
+Results saved to: evaluation/retrieval_methods_results.json

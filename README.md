@@ -423,6 +423,234 @@ All 55 automated tests passed.
 - No calibrated relevance threshold or reranking is implemented.
 - Local inference performance depends on available hardware.
 
+## Day 06 — Retrieval Quality & Hallucination Prevention
+
+### Objective
+
+Improve RAG reliability through retrieval evaluation, relevance threshold calibration, early abstention, and systematic hyperparameter experiments.
+
+### Implemented Features
+
+- Retrieval Quality Gate based on cosine similarity.
+- Configurable minimum relevance threshold.
+- Early abstention without invoking the LLM.
+- Two-stage hallucination mitigation.
+- Structured evaluation dataset with 40 labeled questions.
+- Calibration and held-out test splits.
+- Quantitative and qualitative retrieval evaluation.
+- Retrieval and generation error analysis.
+- Logging of retrieval acceptance and rejection.
+- 12 additional automated tests.
+
+### Evaluation Dataset
+
+The dataset contains 40 manually labeled questions based on the knowledge base.
+
+| Category | Calibration | Test | Total |
+|---|---:|---:|---:|
+| Answerable | 10 | 10 | 20 |
+| In-domain unanswerable | 5 | 5 | 10 |
+| Out-of-domain | 5 | 5 | 10 |
+| Total | 20 | 20 | 40 |
+
+The calibration split was used for hyperparameter selection. The test split was reserved for final evaluation.
+
+### Hallucination Mitigation Pipeline
+
+User Query → Dense Retrieval → Retrieval Quality Gate
+
+- Weak context → Early Abstention
+- Accepted context → Grounded Generation → Citation Validation → Answer or Abstention
+
+The relevance threshold is applied to the maximum cosine similarity among retrieved chunks.
+
+If the maximum score is below 0.4, the system returns a fallback response without calling the LLM.
+
+Passing the retrieval threshold does not guarantee that the context contains the answer.
+
+### Threshold Calibration
+
+13 threshold values were evaluated.
+
+| Threshold | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| 0.20 | 0.70 | 0.625 | 1.00 | 0.769 |
+| 0.30 | 0.75 | 0.667 | 1.00 | 0.800 |
+| 0.40 | 0.75 | 0.667 | 1.00 | 0.800 |
+| 0.45 | 0.75 | 0.667 | 1.00 | 0.800 |
+| 0.50 | 0.70 | 0.643 | 0.90 | 0.750 |
+| 0.60 | 0.75 | 0.727 | 0.80 | 0.762 |
+| 0.70 | 0.85 | 1.000 | 0.70 | 0.824 |
+
+Threshold 0.4 was selected to preserve answerable queries while filtering clearly irrelevant requests.
+
+Although threshold 0.7 achieved higher accuracy, it incorrectly rejected 30% of answerable calibration questions.
+
+### Top-K Evaluation
+
+| Top-K | Source Hit Rate | MRR | Source Precision | Source Recall | Noise Rate | Avg. Context Characters |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.90 | 0.90 | 0.90 | 0.90 | 0.10 | 174.2 |
+| 2 | 1.00 | 0.95 | 0.80 | 1.00 | 0.20 | 361.9 |
+| 3 | 1.00 | 0.95 | 0.6333 | 1.00 | 0.3667 | 512.9 |
+| 5 | 1.00 | 0.95 | 0.44 | 1.00 | 0.56 | 880.9 |
+| 10 | 1.00 | 0.95 | 0.22 | 1.00 | 0.78 | 1797.9 |
+
+Top-K = 2 was selected based on calibration results.
+
+Compared with Top-K = 3:
+
+- Source precision increased from 63.33% to 80%.
+- Source-level noise decreased from 36.67% to 20%.
+- Average retrieved context size decreased by 29.4%.
+- Source recall remained unchanged at 100%.
+
+### Chunking Evaluation
+
+Six configurations were evaluated using exact dense retrieval with normalized embeddings.
+
+| Chunk Size | Overlap | Chunks | Hit Rate | MRR | Source Precision |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 25 | 39 | 0.90 | 0.90 | 0.75 |
+| 200 | 50 | 20 | 1.00 | 0.95 | 0.80 |
+| 300 | 75 | 15 | 0.90 | 0.90 | 0.70 |
+| 500 | 125 | 8 | 0.90 | 0.85 | 0.45 |
+| 200 | 0 | 17 | 0.90 | 0.85 | 0.60 |
+| 200 | 100 | 24 | 0.90 | 0.90 | 0.80 |
+
+The original configuration of 200 characters with 50-character overlap achieved the best source-level retrieval results among the evaluated configurations.
+
+### Retrieval Method Comparison
+
+| Method | Hit Rate | MRR | Source Precision | Source Recall |
+|---|---:|---:|---:|---:|
+| Dense | 1.00 | 0.95 | 0.80 | 1.00 |
+| BM25 | 0.90 | 0.85 | 0.65 | 0.90 |
+| Hybrid (0.25) | 1.00 | 0.90 | 0.70 | 1.00 |
+| Hybrid (0.50) | 1.00 | 0.90 | 0.75 | 1.00 |
+| Hybrid (0.75) | 1.00 | 1.00 | 0.75 | 1.00 |
+
+Dense retrieval was retained because it achieved the highest source precision and already supported the calibrated cosine similarity threshold.
+
+Hybrid retrieval with alpha = 0.75 achieved the highest MRR and remains a potential improvement.
+
+### Qualitative Retrieval Evaluation
+
+Manual inspection of the 20 retrieved chunks for answerable calibration questions identified:
+
+- 10 fully relevant chunks.
+- 8 partially relevant chunks.
+- 2 irrelevant chunks.
+
+Fact-level Precision@2 was 50%, compared with source-level Precision@2 of 80%.
+
+All ten answerable calibration questions had sufficient information within their retrieved Top-2 context.
+
+This demonstrates that retrieving the correct source document does not necessarily mean retrieving the exact supporting fact.
+
+### Selected Configuration
+
+| Parameter | Value |
+|---|---|
+| Chunking | Fixed-size |
+| Chunk Size | 200 characters |
+| Overlap | 50 characters |
+| Top-K | 2 |
+| Retrieval | Dense |
+| Embedding Model | Multilingual MiniLM |
+| Embedding Dimension | 384 |
+| Vector Database | Weaviate |
+| Vector Index | HNSW |
+| Relevance Threshold | 0.4 |
+| LLM | Qwen 2.5 7B |
+| Temperature | 0.0 |
+
+### Held-Out End-to-End Evaluation
+
+The selected configuration was evaluated on 20 held-out questions.
+
+| Metric | Result |
+|---|---:|
+| Answerability Accuracy | 85% |
+| Answer Coverage | 70% |
+| Strict Answer Correctness | 60% |
+| Correctness Among Returned Answers | 85.71% |
+| Correct Abstention Rate | 100% |
+| Unsupported Question Answer Rate | 0% |
+| Source Hit Rate@2 | 90% |
+| Overall Success Rate | 80% |
+| LLM Calls Avoided | 30% |
+| Average Latency | 2.24 s |
+
+Manual evaluation identified:
+
+- 6 correct answers.
+- 10 correct abstentions.
+- 3 false abstentions.
+- 1 incomplete answer.
+
+### Error Analysis
+
+| Question ID | Failure | Potential Improvement |
+|---|---|---|
+| T02 | Relevant document not retrieved | Query rewriting or improved retrieval |
+| T03 | Correct document retrieved, supporting chunk missing | Parent Document Retrieval |
+| T06 | Incomplete answer due to missing supporting fact | Context expansion |
+| T08 | Abstention despite sufficient retrieved context | Prompt or generation validation improvements |
+
+The selected threshold did not reject any answerable test questions.
+
+All ten unanswerable test questions received correct abstentions. Six were rejected before generation, and four were rejected during generation or subsequent validation.
+
+### Limitations
+
+- Evaluation uses a small synthetic knowledge base.
+- Source-level relevance may overestimate fact-level relevance.
+- A high cosine similarity score does not guarantee answerability.
+- Fixed-size chunking may split sentences and important facts.
+- Citation validation checks identifiers but does not independently verify factual entailment.
+- The system can still produce incomplete answers or false abstentions.
+- Perfect abstention performance on this test set does not guarantee the absence of hallucinations on unseen data.
+- The selected hyperparameters are empirical choices, not universally optimal settings.
+
+### Automated Testing
+
+12 additional tests cover:
+
+- Empty, weak, and strong retrieval contexts.
+- Threshold boundary conditions.
+- Negative cosine similarity.
+- Custom and invalid thresholds.
+- Unsupported hybrid scores.
+- Early abstention without an LLM call.
+- Generation with accepted retrieval context.
+- Abstention after accepted retrieval context.
+
+Total: 67 passing automated tests.
+
+### Reproduce Evaluation
+
+```bash
+python evaluate_retrieval.py
+python evaluate_threshold.py
+python evaluate_top_k.py
+python evaluate_chunking.py
+python evaluate_retrieval_methods.py
+python evaluate_pipeline.py
+
+python -m pytest -q
+```
+
+### Future Improvements
+
+- Sentence-based and semantic chunking.
+- Parent Document Retrieval.
+- Cross-encoder reranking.
+- Query rewriting and multi-query retrieval.
+- Independent answerability and faithfulness verification.
+- Larger evaluation datasets.
+- Production monitoring.
+
 ## Development Roadmap
 
 - [x] Day 01 — Document loading and preprocessing
